@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강지안 - 온라인셀러 대표</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        'dark-light': '#1e293b',
+                        accent: '#7c3aed',
+                        'accent-light': '#a78bfa',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        .tech-badge {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 12px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: rgba(124, 58, 237, 0.2);
+            border-color: rgba(124, 58, 237, 0.6);
+            transform: translateY(-4px);
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(167, 139, 250, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .floating-badge {
+            background: rgba(124, 58, 237, 0.15);
+            border: 1.5px solid rgba(124, 58, 237, 0.4);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(8px);
+            animation: float 3s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        .floating-badge:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .floating-badge:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .floating-badge:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+            filter: blur(40px);
+        }
+
+        .glow-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            top: 10%;
+            right: 0%;
+        }
+
+        .glow-2 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            bottom: 15%;
+            left: -10%;
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- Hero / Header Section -->
+    <section class="min-h-screen flex items-center justify-center py-20 px-4 relative overflow-hidden">
+        <!-- Background Glow Elements -->
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+
+        <!-- Main Hero Container -->
+        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+
+            <!-- Left Side - Text Content -->
+            <div class="fade-in">
+                <!-- Name -->
+                <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+                    강지안
+                </h1>
+
+                <!-- Title -->
+                <p class="text-2xl md:text-3xl text-accent-light mb-8 font-semibold">
+                    온라인셀러 대표
+                </p>
+
+                <!-- Bio -->
+                <p class="text-lg text-gray-300 mb-12 max-w-md leading-relaxed">
+                    <span class="italic text-accent-light font-semibold">"잠은 죽어서 잔다."</span>
+                    <br><br>
+                    온라인 판매의 모든 것을 다루는 열정적인 사업가. 트렌드를 읽고, 셀링 전략을 짜고, 고객을 만족시키는 게 일상입니다.
+                </p>
+
+                <!-- Contact Button -->
+                <a href="mailto:abc@abc.com" class="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-accent to-accent-light text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-accent/50 hover:-translate-y-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    연락하기
+                </a>
+            </div>
+
+            <!-- Right Side - Visual Elements -->
+            <div class="flex flex-col items-center gap-6">
+
+                <!-- Top Badge - Revenue -->
+                <div class="w-full flex justify-end pr-4">
+                    <div class="floating-badge">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                            <polyline points="13 2 13 9 20 9" />
+                        </svg>
+                        매출 상승중
+                    </div>
+                </div>
+
+                <!-- Male Character SVG (Line Art Style) -->
+                <svg viewBox="0 0 200 280" class="w-full max-w-xs" style="filter: drop-shadow(0 20px 40px rgba(124, 58, 237, 0.3));">
+                    <!-- Head -->
+                    <circle cx="100" cy="70" r="40" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Hair -->
+                    <path d="M 65 50 Q 60 35 100 30 Q 140 35 135 50" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Left Ear -->
+                    <ellipse cx="62" cy="70" rx="8" ry="15" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Right Ear -->
+                    <ellipse cx="138" cy="70" rx="8" ry="15" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Glasses - Left Lens -->
+                    <circle cx="80" cy="65" r="12" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Glasses - Right Lens -->
+                    <circle cx="120" cy="65" r="12" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Glasses - Bridge -->
+                    <line x1="92" y1="65" x2="108" y2="65" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Nose -->
+                    <line x1="100" y1="70" x2="100" y2="85" stroke="white" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Mouth -->
+                    <path d="M 85 95 Q 100 102 115 95" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- Neck -->
+                    <line x1="92" y1="110" x2="92" y2="130" stroke="white" stroke-width="2.5"/>
+                    <line x1="108" y1="110" x2="108" y2="130" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Hoodie/Jacket Body -->
+                    <path d="M 55 130 L 70 140 L 70 240 L 130 240 L 130 140 L 145 130 Q 145 125 140 125 L 60 125 Q 55 125 55 130 Z" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+
+                    <!-- Hoodie Drawstrings -->
+                    <line x1="95" y1="135" x2="90" y2="155" stroke="white" stroke-width="1.5"/>
+                    <line x1="105" y1="135" x2="110" y2="155" stroke="white" stroke-width="1.5"/>
+
+                    <!-- Left Arm -->
+                    <path d="M 70 145 L 45 175" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Right Arm -->
+                    <path d="M 130 145 L 155 175" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Left Hand -->
+                    <circle cx="45" cy="175" r="6" fill="none" stroke="white" stroke-width="2.5"/>
+
+                    <!-- Right Hand -->
+                    <circle cx="155" cy="175" r="6" fill="none" stroke="white" stroke-width="2.5"/>
+                </svg>
+
+                <!-- Bottom Badges - Order & Global -->
+                <div class="w-full flex justify-between items-center px-4 gap-4">
+                    <div class="floating-badge">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                        주문 처리중
+                    </div>
+
+                    <div class="floating-badge">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                        글로벌 셀링
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="py-24 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title">기술 스택</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- HTML -->
+                <div class="tech-badge">
+                    <svg class="w-6 h-6 text-orange-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
+                    </svg>
+                    <span class="font-semibold">HTML</span>
+                </div>
+
+                <!-- CSS -->
+                <div class="tech-badge">
+                    <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 3l-1 16h17l-1-16H5zm7 13l-4-1.2.3-3.3h3.7V9H6.3l.6-6.5h7.1v3.2H9.5l-.3 3.3h3.8v3.2l-4 1.2z" />
+                    </svg>
+                    <span class="font-semibold">CSS</span>
+                </div>
+
+                <!-- JavaScript -->
+                <div class="tech-badge">
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 3h18v18H3V3zm4 4v8h3v-2.5h2V15h3V7h-3v2.5h-2V7H7z" />
+                    </svg>
+                    <span class="font-semibold">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Projects Section -->
+    <section class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="section-title">프로젝트 포트폴리오</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Project 1 -->
+                <div class="project-card card-hover">
+                    <div class="project-image">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2v-8a2 2 0 012-2z" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">쇼핑몰 운영 자동화</h3>
+                        <p class="text-sm text-gray-400 mb-4">온라인 판매 프로세스 자동화 시스템</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">프로젝트</span>
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">자동화</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card card-hover">
+                    <div class="project-image">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">상품 관리 대시보드</h3>
+                        <p class="text-sm text-gray-400 mb-4">재고 및 매출 관리 웹 애플리케이션</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">웹앱</span>
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">대시보드</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card card-hover">
+                    <div class="project-image">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">마케팅 랜딩페이지</h3>
+                        <p class="text-sm text-gray-400 mb-4">제품 홍보용 반응형 웹페이지</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">웹디자인</span>
+                            <span class="text-xs px-3 py-1 bg-accent/20 text-accent-light rounded-full">반응형</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-24 px-4 border-t border-accent/20">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">함께 일해봅시다</h2>
+            <p class="text-gray-300 mb-12">새로운 프로젝트나 협업 기회가 있으신가요? 언제든 연락해 주세요.</p>
+
+            <a href="mailto:abc@abc.com" class="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-accent to-accent-light text-white font-bold text-lg rounded-lg hover:shadow-xl hover:shadow-accent/50 transition-all duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                abc@abc.com으로 보내기
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-accent/10 text-center text-gray-500">
+        <p>© <span id="year">2026</span> 강지안. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Auto update year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .project-card, .tech-badge').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add fade-in to project cards and tech badges on load
+        document.querySelectorAll('.project-card, .tech-badge').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.animation = `fadeInUp 0.8s ease-out forwards`;
+            el.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
